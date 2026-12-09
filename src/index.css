@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #d9e4ee;
+  --fg: #10202e;
+  --muted: #526272;
+  --panel: rgba(248, 250, 252, 0.94);
+  --panel-strong: rgba(255, 255, 255, 0.97);
+  --line: rgba(16, 32, 46, 0.14);
+  --accent: #c2501a;
+  --accent-hover: #a74213;
+  --accent-fg: #ffffff;
+  --hold: #b3261e;
+  --ok: #1b7a43;
+  --fin: #7a4a1f;
+  --sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.mono {
+  font-family: var(--mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solid / crisp rgba surfaces (no backdrop-filter over WebGL canvas) */
+.hud-surface {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 28px rgba(15, 28, 42, 0.12);
+}
+
+.hud-surface-dark {
+  background: rgba(15, 23, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #eef4f8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 3D projected labels */
+.lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  font: 500 11px/1.15 var(--mono);
+  color: #10202c;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(16, 32, 44, 0.28);
+  padding: 3px 7px;
+  border-radius: 4px;
+  direction: ltr;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  user-select: none;
+}
+
+.lab.sec {
+  font: 600 11.5px/1.2 var(--mono);
+  color: #ffffff;
+  border: 0;
+  padding: 5px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.lab.on {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Thin subtle scrollbars for horizontal view strip */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 32, 46, 0.22) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(16, 32, 46, 0.22);
+  border-radius: 999px;
+}

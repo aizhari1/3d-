@@ -1,0 +1,6 @@
+{
+  "name": "SEVERO WM OIL 3D",
+  "description": "مجسم ثلاثي الأبعاد واقعي لمصنع تحويل الزيت البحري المستعمل إلى وقود أفران الأسمنت (200 طن/يوم)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
